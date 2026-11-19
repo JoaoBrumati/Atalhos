@@ -1,0 +1,235 @@
+body {
+    display: flex;
+    min-height: 100vh;
+    padding: 0;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    width: 220px;
+    height: 100vh;
+    flex: 0 0 220px;
+    flex-direction: column;
+    overflow: hidden;
+    background: #14283d;
+    color: #fff;
+    transition: width 0.2s ease, flex-basis 0.2s ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    min-height: 62px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #263d52;
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand-icon {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    place-items: center;
+    border-radius: 8px;
+    background: #ed7434;
+    color: #fff;
+    font-weight: 700;
+}
+
+.brand-copy {
+    display: grid;
+    gap: 2px;
+    white-space: nowrap;
+}
+
+.brand-copy strong {
+    font-size: 12px;
+}
+
+.brand-copy small {
+    color: #aab8c5;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+}
+
+.sidebar-nav {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding: 12px 8px;
+}
+
+.sidebar .nav-link {
+    display: flex;
+    width: 100%;
+    min-height: 38px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #f3f5f7;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-sublink:hover {
+    background: #20394f;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link[aria-current="page"] {
+    background: #ed7434;
+    color: #fff;
+}
+
+.nav-icon {
+    display: grid;
+    width: 18px;
+    flex: 0 0 18px;
+    place-items: center;
+    font-size: 17px;
+}
+
+.nav-label {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.nav-chevron {
+    margin-left: auto;
+    transition: transform 0.18s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-chevron {
+    transform: rotate(180deg);
+}
+
+.nav-submenu {
+    display: grid;
+    gap: 3px;
+    padding: 0 0 2px 38px;
+}
+
+.nav-submenu[hidden] {
+    display: none;
+}
+
+.sidebar .nav-sublink {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 7px;
+    color: #d3dce4;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.sidebar .nav-sublink.active,
+.sidebar .nav-sublink[aria-current="page"] {
+    background: #20394f;
+    color: #ff9a61;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 8px;
+    border-top: 1px solid #263d52;
+}
+
+.sidebar-collapse {
+    background: #20394f !important;
+}
+
+.site-content {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+}
+
+.site-content > .container {
+    margin: 40px auto;
+}
+
+.sidebar-collapsed .sidebar {
+    width: 68px;
+    flex-basis: 68px;
+}
+
+.sidebar-collapsed .sidebar-brand {
+    justify-content: center;
+    padding-inline: 8px;
+}
+
+.sidebar-collapsed .brand-copy,
+.sidebar-collapsed .nav-label,
+.sidebar-collapsed .nav-chevron,
+.sidebar-collapsed .nav-submenu {
+    display: none;
+}
+
+.sidebar-collapsed .sidebar-nav,
+.sidebar-collapsed .sidebar-bottom {
+    padding-inline: 8px;
+}
+
+.sidebar-collapsed .sidebar .nav-link {
+    justify-content: center;
+    padding-inline: 8px;
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        width: 62px;
+        flex-basis: 62px;
+        z-index: 5;
+        overflow: visible;
+    }
+
+    .sidebar-brand {
+        justify-content: center;
+        padding-inline: 8px;
+    }
+
+    .brand-copy,
+    .sidebar .nav-label,
+    .sidebar .nav-chevron {
+        display: none;
+    }
+
+    .sidebar .nav-submenu:not([hidden]) {
+        position: absolute;
+        z-index: 2;
+        left: 62px;
+        width: 154px;
+        padding: 6px;
+        border-radius: 0 8px 8px 0;
+        background: #14283d;
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .sidebar .nav-link {
+        justify-content: center;
+        padding-inline: 8px;
+    }
+
+    .sidebar-collapsed .sidebar {
+        width: 62px;
+        flex-basis: 62px;
+    }
+
+    .site-content > .container {
+        margin: 18px auto;
+    }
+}

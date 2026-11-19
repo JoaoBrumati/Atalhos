@@ -109,7 +109,23 @@ function ativarView(view) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + view).classList.add('active');
+    document.querySelectorAll('.nav-sublink').forEach(link => {
+        link.classList.toggle('active', link.dataset.nav === view);
+    });
+    if (window.location.hash !== '#' + view) {
+        history.replaceState(null, '', '#' + view);
+    }
 }
+
+const viewFromHash = window.location.hash === '#consulta' ? 'consulta' : 'cadastro';
+ativarView(viewFromHash);
+if (viewFromHash === 'consulta') carregarConsulta();
+
+window.addEventListener('hashchange', () => {
+    const view = window.location.hash === '#consulta' ? 'consulta' : 'cadastro';
+    ativarView(view);
+    if (view === 'consulta') carregarConsulta();
+});
 
 // ==============================================
 // EDIÇÃO: preenche o formulário de cadastro com os dados existentes

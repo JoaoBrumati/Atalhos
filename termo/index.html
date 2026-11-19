@@ -7,6 +7,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../navigation.css">
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -14,6 +15,35 @@
 </head>
 
 <body>
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="../index.html" aria-label="Atalhos - início">
+    <span class="brand-icon" aria-hidden="true">A</span>
+    <span class="brand-copy"><strong>João Brumati</strong><small>ATALHOS</small></span>
+  </a>
+  <nav class="sidebar-nav" aria-label="Navegação principal">
+    <a class="nav-link" href="../index.html" data-nav="inicio">
+      <span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Início</span>
+    </a>
+    <a class="nav-link active" href="./index.html" data-nav="termo">
+      <span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Termo</span>
+    </a>
+    <button class="nav-link nav-toggle" type="button" aria-expanded="false" aria-controls="cadastro-submenu">
+      <span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Cadastro</span>
+      <span class="nav-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="nav-submenu" id="cadastro-submenu" hidden>
+      <a class="nav-sublink" href="../dados/index.html#cadastro" data-nav="cadastro">Cadastrar</a>
+      <a class="nav-sublink" href="../dados/index.html#consulta" data-nav="consulta">Consultar</a>
+    </div>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="nav-link sidebar-collapse" type="button" aria-label="Minimizar menu" title="Minimizar menu">
+      <span class="nav-icon" aria-hidden="true">◧</span><span class="nav-label">Minimizar menu</span>
+    </button>
+  </div>
+</aside>
+<main class="site-content">
 
 <!-- ======================= Tela inicial (menu) ======================= -->
 <div class="app view active" id="view-home">
@@ -245,8 +275,10 @@
 
 </div>
 
+</main>
 <script src="logo.js"></script>
 <script src="supabase-config.js"></script>
 <script src="app.js"></script>
+<script src="../navigation.js"></script>
 </body>
 </html>
